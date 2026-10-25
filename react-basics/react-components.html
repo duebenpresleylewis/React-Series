@@ -45,19 +45,33 @@
       }
 
       function App() {
+
+      const chatMessages = [
+        { message: "Hello ChatBot", sender: "user" },
+        { message: "Hello, How can i help you?", sender: "robot" },
+        { message: "Can you get me todays's date?", sender: "user" },
+        { message: "Todays is september 27", sender: "robot" }
+      ];
+
+      const ChatMessageComponents = chatMessages.map((chatMessage) => {
         return (
-          <div>
-            {/*
-                why do you think i can use this ChatInput component?
-                because if you remember, we defined it as a function 
+          <ChatMessage
+            message={chatMessage.message}
+            sender={chatMessage.sender}
+          />
+        );
+      });
+
+      return (
+        <div>
+          {/*
+              why do you think i can use this ChatInput component?
+              because if you remember, we defined it as a function 
                 and one function can call other functions
             */}
 
             <ChatInput />
-            <ChatMessage message="Hello ChatBot" sender="user" />
-            <ChatMessage message="Hello, How can i help you?" sender="robot" />
-            <ChatMessage message="Can you get me todays's date?" sender="user" />
-            <ChatMessage message="Todays is september 27" sender="robot" />
+            {ChatMessageComponents}
           </div>
         );
       }
